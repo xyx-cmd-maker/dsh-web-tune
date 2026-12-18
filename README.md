@@ -1,6 +1,7 @@
 # dsh-web-tune
 
 [![ci](https://github.com/xyx-cmd-maker/dsh-web-tune/actions/workflows/ci.yml/badge.svg)](https://github.com/xyx-cmd-maker/dsh-web-tune/actions/workflows/ci.yml)
+[![English](https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7-English-0969da)](README.md) [![中文](https://img.shields.io/badge/%F0%9F%87%A8%F0%9F%87%B3-%E4%B8%AD%E6%96%87-e34f26)](README.zh-CN.md)
 
 A DeepSeek Harness profile bundle that adjusts two rows other bundles own: it
 pins [`dsh-free-search`](https://www.npmjs.com/package/dsh-free-search) to its
@@ -164,18 +165,3 @@ The same three commands run in CI on every push and pull request.
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
----
-
-## 中文说明
-
-这是给 DeepSeek Harness 用的一个**纯配置层**，不含任何运行时逻辑。它做两件事：
-
-1. 把 `dsh-free-search` 的引擎池固定为 `auto`（失败自动回落，不押注单一引擎）；
-2. 把 web seam 的两个 provider 还原成出厂值，避免装了 `dsh-tinyfish` 之后所有搜索和抓取都被它接管。
-
-**为什么需要它**：补丁层按 `dsh.profile.bundles` 的顺序叠加，后装者赢；`dsh-tinyfish` 的补丁会把 `searchProvider` 和 `fetchProvider` 一起指向自己。没有它的（免费）密钥时，搜索和抓取都会失败。这一层就是在它之后把配置改回来。
-
-**注意**：本包必须排在 bundle 列表末尾，装完再动别的 bundle 时要留意顺序。
-
-切到 TinyFish 抓取：把 `fetchProvider: http` 改成 `tinyfish`，重新安装一次即可（重装是为了让它保持在最后一层）。密钥请存进 Harness 的凭据服务或插件设置页，不要写进本文件。
